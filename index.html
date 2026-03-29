@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>מחשבון השקעת נדל"ן</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="hero__badge">מחשבון השקעה</div>
+        <h1>מחשבון נדל"ן פשוט, ברור ומהיר</h1>
+        <p>
+          הזינו את נתוני העסקה וקבלו מיד תשואה ברוטו, תשואה נטו, תזרים חודשי
+          ורווח שנתי.
+        </p>
+      </section>
+
+      <section class="calculator">
+        <form class="calculator__form" id="investment-form">
+          <label class="field">
+            <span>מחיר רכישה</span>
+            <div class="input-wrap">
+              <input
+                id="purchasePrice"
+                name="purchasePrice"
+                type="number"
+                min="0"
+                step="1000"
+                value="1800000"
+              />
+              <span class="input-suffix">₪</span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>שכירות חודשית</span>
+            <div class="input-wrap">
+              <input
+                id="monthlyRent"
+                name="monthlyRent"
+                type="number"
+                min="0"
+                step="100"
+                value="5500"
+              />
+              <span class="input-suffix">₪</span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>הוצאות חודשיות</span>
+            <div class="input-wrap">
+              <input
+                id="monthlyExpenses"
+                name="monthlyExpenses"
+                type="number"
+                min="0"
+                step="100"
+                value="900"
+              />
+              <span class="input-suffix">₪</span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>הון עצמי</span>
+            <div class="input-wrap">
+              <input
+                id="equity"
+                name="equity"
+                type="number"
+                min="0"
+                step="1000"
+                value="600000"
+              />
+              <span class="input-suffix">₪</span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>עלויות חד פעמיות</span>
+            <div class="input-wrap">
+              <input
+                id="oneTimeCosts"
+                name="oneTimeCosts"
+                type="number"
+                min="0"
+                step="1000"
+                value="75000"
+              />
+              <span class="input-suffix">₪</span>
+            </div>
+          </label>
+        </form>
+
+        <section class="results" aria-live="polite">
+          <article class="result-card result-card--accent">
+            <span class="result-card__label">תשואה ברוטו</span>
+            <strong class="result-card__value" id="grossYield">0%</strong>
+            <small class="result-card__hint">הכנסה שנתית משכירות חלקי מחיר הרכישה</small>
+          </article>
+
+          <article class="result-card">
+            <span class="result-card__label">תשואה נטו</span>
+            <strong class="result-card__value" id="netYield">0%</strong>
+            <small class="result-card__hint">לאחר קיזוז הוצאות חודשיות ועלויות חד פעמיות</small>
+          </article>
+
+          <article class="result-card">
+            <span class="result-card__label">תזרים חודשי</span>
+            <strong class="result-card__value" id="monthlyCashFlow">₪0</strong>
+            <small class="result-card__hint">שכירות חודשית פחות הוצאות חודשיות</small>
+          </article>
+
+          <article class="result-card">
+            <span class="result-card__label">רווח שנתי</span>
+            <strong class="result-card__value" id="annualProfit">₪0</strong>
+            <small class="result-card__hint">תזרים חודשי שנתי פחות העלויות החד פעמיות</small>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
